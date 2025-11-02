@@ -1,0 +1,37 @@
+﻿# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Byte-compiled / packaging
+build/
+dist/
+*.egg-info/
+
+# VS Code / IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+.env.*.local
+
+# Tests / coverage
+.pytest_cache/
+.coverage
+
+# Alembic versions
+db/migrations/versions/
+
+# Logs
+*.log

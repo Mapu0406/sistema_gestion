@@ -1,0 +1,29 @@
+﻿version: "3.8"
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: sgo_user
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_DB: sgo_sla_db
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: sgo_sla_db
+      DATABASE_USER: sgo_user
+      DATABASE_PASSWORD: changeme
+      N_SEG: 5
+      SLA_SEG: 3600
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+volumes:
+  db_data:
